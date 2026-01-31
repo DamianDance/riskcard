@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Riskcard — Portfolio Risk Score</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Riskcard</h1>
+    <p>Shareable risk score for your wallet.</p>
+  </header>
+
+  <section class="panel">
+    <label>Chain</label>
+    <select id="chain">
+      <option value="eth">Ethereum (MetaMask)</option>
+      <option value="base">Base</option>
+      <option value="arbitrum">Arbitrum</option>
+      <option value="polygon">Polygon</option>
+      <option value="sol">Solana</option>
+      <option value="poly">Polymarket (experimental)</option>
+    </select>
+    <label>Wallet address</label>
+    <input id="address" placeholder="0x… or Solana address" />
+    <button id="analyze">Analyze</button>
+  </section>
+
+  <section class="card" id="card">
+    <div class="card-header">
+      <div>
+        <div class="label">RISK SCORE</div>
+        <div class="score" id="score">—</div>
+      </div>
+      <div class="badge">SEATBELT ON</div>
+    </div>
+    <div class="summary" id="summary">Enter a wallet to generate your card.</div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="actions">
+    <button id="download">Download PNG</button>
+    <a id="share" target="_blank" rel="noreferrer">Share on X</a>
+  </section>
+
+  <footer>
+    <small>Not financial advice. Data from public APIs.</small>
+  </footer>
+</body>
+</html>
